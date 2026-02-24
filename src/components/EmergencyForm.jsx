@@ -48,8 +48,8 @@ const EmergencyForm = ({ isOpen, onClose, userLocation, user }) => {
         <div style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.9)',
-            backdropFilter: 'blur(8px)',
+            background: 'rgba(0, 0, 0, 0.85)',
+            backdropFilter: 'blur(12px)',
             zIndex: 2000,
             display: 'flex',
             alignItems: 'center',
@@ -59,9 +59,9 @@ const EmergencyForm = ({ isOpen, onClose, userLocation, user }) => {
             <div className="glass-panel" style={{
                 width: '100%',
                 maxWidth: '500px',
-                padding: '2rem',
-                border: '1px solid var(--primary-red)',
-                boxShadow: '0 25px 50px -12px rgba(230, 57, 70, 0.25)'
+                padding: '2.5rem',
+                border: '1px solid rgba(239, 68, 68, 0.2)',
+                boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(239, 68, 68, 0.1)'
             }}>
                 {status === 'success' ? (
                     <div style={{ textAlign: 'center', padding: '2rem 0' }}>
@@ -101,12 +101,13 @@ const EmergencyForm = ({ isOpen, onClose, userLocation, user }) => {
                                 onChange={(e) => setNatureOfEmergency(e.target.value)}
                                 style={{
                                     width: '100%',
-                                    padding: '0.75rem',
-                                    background: 'rgba(30, 41, 59, 0.6)',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                                    borderRadius: '8px',
+                                    padding: '1rem',
+                                    background: 'rgba(255, 255, 255, 0.03)',
+                                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                                    borderRadius: '12px',
                                     color: 'white',
-                                    fontSize: '1rem'
+                                    fontSize: '1rem',
+                                    outline: 'none'
                                 }}
                             >
                                 <option value="Accident">Road Accident</option>
@@ -120,14 +121,14 @@ const EmergencyForm = ({ isOpen, onClose, userLocation, user }) => {
                         <div style={{ marginBottom: '2rem' }}>
                             <label style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>Current Location</label>
                             <div style={{
-                                padding: '0.75rem',
-                                background: 'rgba(30, 41, 59, 0.6)',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
-                                borderRadius: '8px',
+                                padding: '1rem',
+                                background: 'rgba(255, 255, 255, 0.03)',
+                                border: '1px solid rgba(255, 255, 255, 0.05)',
+                                borderRadius: '12px',
                                 color: 'var(--text-secondary)',
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: '0.5rem'
+                                gap: '0.75rem'
                             }}>
                                 <span>📍</span>
                                 <span>

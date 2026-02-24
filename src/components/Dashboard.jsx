@@ -1,24 +1,25 @@
 import React from 'react';
 
 const StatusCard = ({ title, value, unit, color, icon }) => (
-    <div className="glass-panel" style={{ padding: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+    <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', alignItems: 'center', gap: '1.25rem', border: '1px solid rgba(255,255,255,0.03)' }}>
         <div style={{
-            background: `rgba(${color}, 0.2)`,
+            background: `rgba(${color}, 0.1)`,
             color: `rgb(${color})`,
-            width: '48px',
-            height: '48px',
-            borderRadius: '12px',
+            width: '56px',
+            height: '56px',
+            borderRadius: '14px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '1.5rem'
+            fontSize: '1.75rem',
+            boxShadow: `0 0 15px rgba(${color}, 0.1)`
         }}>
             {icon}
         </div>
         <div>
-            <h3 style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: '0.25rem' }}>{title}</h3>
-            <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>
-                {value} <span style={{ fontSize: '0.875rem', fontWeight: 400, color: 'var(--text-secondary)' }}>{unit}</span>
+            <h3 style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.25rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{title}</h3>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+                {value} <span style={{ fontSize: '0.9rem', fontWeight: 500, color: 'var(--text-secondary)' }}>{unit}</span>
             </div>
         </div>
     </div>
@@ -31,9 +32,9 @@ const Dashboard = ({ user, activeRequest }) => {
         <div id="dashboard" style={{ padding: '4rem 0' }}>
             {activeRequest && (
                 <div className="glass-panel" style={{
-                    padding: '1.5rem', marginBottom: '2rem',
-                    border: activeRequest.status === 'ACCEPTED' ? '1px solid var(--positive-green)' : '1px solid var(--primary-red)',
-                    background: activeRequest.status === 'ACCEPTED' ? 'rgba(46, 196, 182, 0.1)' : 'rgba(230, 57, 70, 0.1)'
+                    padding: '2rem', marginBottom: '2.5rem',
+                    borderLeft: activeRequest.status === 'ACCEPTED' ? '4px solid var(--success-green)' : '4px solid var(--primary-red)',
+                    background: activeRequest.status === 'ACCEPTED' ? 'rgba(16, 185, 129, 0.05)' : 'rgba(239, 68, 68, 0.05)'
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div>
@@ -78,7 +79,7 @@ const Dashboard = ({ user, activeRequest }) => {
                     title="Active Ambulances"
                     value="12"
                     unit="nearby"
-                    color="46, 196, 182" // success-green rgb
+                    color="16, 185, 129" // success-green rgb
                     icon="🚑"
                 />
                 <StatusCard
@@ -92,14 +93,14 @@ const Dashboard = ({ user, activeRequest }) => {
                     title="Hospital Capacity"
                     value="85"
                     unit="%"
-                    color="69, 123, 157" // accent-blue rgb
+                    color="96, 165, 250" // accent-blue rgb
                     icon="🏥"
                 />
                 <StatusCard
                     title="Active Incidents"
                     value="3"
                     unit="local"
-                    color="230, 57, 70" // primary-red rgb
+                    color="239, 68, 68" // primary-red rgb
                     icon="⚠️"
                 />
             </div>

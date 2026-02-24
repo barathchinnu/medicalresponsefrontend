@@ -1,54 +1,59 @@
 import React from 'react';
+import logo from '../assets/logo.png.png';
 
 const Header = () => {
     return (
         <header className="glass-panel" style={{
             position: 'fixed',
-            top: '1rem',
-            left: '1rem',
-            right: '1rem',
-            padding: '1rem 2rem',
+            top: '1.5rem',
+            left: '1.5rem',
+            right: '1.5rem',
+            padding: '0.75rem 2rem',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             zIndex: 1000,
-            border: '1px solid rgba(255, 255, 255, 0.1)'
+            border: '1px solid rgba(255, 255, 255, 0.03)',
+            backdropFilter: 'blur(32px)'
         }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <div style={{
-                    width: '32px',
-                    height: '32px',
-                    background: 'var(--primary-red)',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 'bold',
-                    color: 'white'
-                }}>+</div>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: 700, letterSpacing: '-0.5px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <img
+                    src={logo}
+                    alt="ResQNow Logo"
+                    style={{
+                        height: '40px',
+                        width: 'auto',
+                        filter: 'drop-shadow(0 0 8px rgba(239, 68, 68, 0.3))'
+                    }}
+                />
+                <h2 style={{
+                    fontSize: '1.4rem',
+                    fontWeight: 800,
+                    letterSpacing: '-1px',
+                    margin: 0
+                }}>
                     ResQ<span style={{ color: 'var(--primary-red)' }}>Now</span>
                 </h2>
             </div>
 
-            <nav style={{ display: 'flex', gap: '2rem' }}>
-                <a href="#dashboard" style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Dashboard</a>
-                <a href="#map" style={{ color: 'var(--text-secondary)' }}>Live Map</a>
-                <a href="#contacts" style={{ color: 'var(--text-secondary)' }}>Contacts</a>
+            <nav style={{ display: 'flex', gap: '2.5rem' }}>
+                <a href="#dashboard" style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9rem' }}>Dashboard</a>
+                <a href="#map" style={{ color: 'var(--text-secondary)', fontWeight: 500, fontSize: '0.9rem' }}>Live Map</a>
+                <a href="#contacts" style={{ color: 'var(--text-secondary)', fontWeight: 500, fontSize: '0.9rem' }}>Contacts</a>
             </nav>
 
             <button className="btn-primary" style={{
-                background: 'rgba(230, 57, 70, 0.2)',
+                background: 'rgba(239, 68, 68, 0.1)',
                 color: 'var(--primary-red)',
                 border: '1px solid var(--primary-red)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem'
+                padding: '0.6rem 1.2rem',
+                fontSize: '0.85rem'
             }}>
-                <span style={{ fontSize: '1.2rem' }}>📞</span> Emergency Call
+                Emergency Protocol
             </button>
         </header>
     );
 };
+
 
 export default Header;

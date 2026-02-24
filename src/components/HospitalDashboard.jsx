@@ -62,11 +62,13 @@ const HospitalDashboard = ({ user }) => {
     return (
         <div style={{ padding: '2rem', background: 'var(--bg-dark)', minHeight: '100vh', color: 'white' }}>
             <div className="container">
-                <header style={{ marginBottom: '3rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem' }}>
-                    <h1 style={{ fontSize: '2.5rem', fontWeight: 800 }}>🏥 Hospital Dashboard</h1>
-                    <p style={{ color: 'var(--text-secondary)' }}>
-                        Logged in as: <span style={{ color: 'var(--medical-blue)' }}>{user.username}</span> |
-                        Hospital: <span style={{ color: 'var(--medical-blue)' }}>{hospitalInfo?.name}</span>
+                <header style={{ marginBottom: '4rem', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '2rem' }}>
+                    <h1 style={{ fontSize: '3rem', fontWeight: 800, letterSpacing: '-0.04em', marginBottom: '0.5rem' }}>
+                        Facility <span style={{ color: 'var(--primary-red)' }}>Console</span>
+                    </h1>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>
+                        Connected as: <span style={{ color: 'var(--accent-blue)', fontWeight: 600 }}>{user.username}</span> |
+                        <span style={{ color: 'var(--text-primary)', marginLeft: '0.5rem' }}>{hospitalInfo?.name}</span>
                     </p>
                 </header>
 
@@ -117,17 +119,17 @@ const HospitalDashboard = ({ user }) => {
                     <div className="glass-panel" style={{ padding: '2rem' }}>
                         <h2 style={{ marginBottom: '1.5rem' }}>🏥 Hospital Status</h2>
                         <div style={{ display: 'grid', gap: '1.5rem' }}>
-                            <div className="stat-card">
-                                <label style={{ color: 'var(--text-secondary)' }}>Emergency Beds Available</label>
-                                <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--positive-green)' }}>12</div>
+                            <div className="glass-panel" style={{ padding: '1.5rem', border: '1px solid rgba(255,255,255,0.03)' }}>
+                                <label style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700, display: 'block', marginBottom: '0.5rem' }}>Emergency Beds Available</label>
+                                <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--success-green)', letterSpacing: '-0.02em' }}>12</div>
                             </div>
-                            <div className="stat-card">
-                                <label style={{ color: 'var(--text-secondary)' }}>On-Duty Doctors</label>
-                                <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--medical-blue)' }}>8</div>
+                            <div className="glass-panel" style={{ padding: '1.5rem', border: '1px solid rgba(255,255,255,0.03)' }}>
+                                <label style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700, display: 'block', marginBottom: '0.5rem' }}>On-Duty Doctors</label>
+                                <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--accent-blue)', letterSpacing: '-0.02em' }}>08</div>
                             </div>
-                            <div className="stat-card">
-                                <label style={{ color: 'var(--text-secondary)' }}>Active Admissions</label>
-                                <div style={{ fontSize: '2rem', fontWeight: 800 }}>4</div>
+                            <div className="glass-panel" style={{ padding: '1.5rem', border: '1px solid rgba(255,255,255,0.03)' }}>
+                                <label style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700, display: 'block', marginBottom: '0.5rem' }}>Active Admissions</label>
+                                <div style={{ fontSize: '2.5rem', fontWeight: 800, color: 'white', letterSpacing: '-0.02em' }}>04</div>
                             </div>
                         </div>
                     </div>

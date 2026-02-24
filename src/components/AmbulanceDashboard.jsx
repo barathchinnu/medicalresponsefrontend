@@ -186,12 +186,12 @@ const AmbulanceDashboard = ({ user }) => {
     return (
         <div style={{ display: 'flex', height: '100vh', background: 'var(--bg-dark)', color: 'white' }}>
             {/* Sidebar List */}
-            <div style={{ width: '400px', borderRight: '1px solid rgba(255,255,255,0.1)', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ padding: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)' }}>
-                    <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        🚑 Ambulance Dispatch
+            <div style={{ width: '400px', background: 'var(--bg-card)', borderRight: '1px solid rgba(255,255,255,0.03)', overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+                <div style={{ padding: '2rem', borderBottom: '1px solid rgba(255,255,255,0.03)', background: 'rgba(0,0,0,0.3)' }}>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '12px', letterSpacing: '-0.02em' }}>
+                        <span style={{ color: 'var(--primary-red)' }}>LIVE</span> DISPATCH
                     </h2>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Logged in as: {user?.username}</p>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '0.25rem' }}>RESQ-OPERATOR: {user?.username}</p>
                 </div>
 
                 <div style={{ flex: 1 }}>
@@ -205,18 +205,19 @@ const AmbulanceDashboard = ({ user }) => {
                                 key={req.id}
                                 onClick={() => setSelectedRequest(req)}
                                 style={{
-                                    padding: '1.5rem',
-                                    borderBottom: '1px solid rgba(255,255,255,0.05)',
+                                    padding: '1.5rem 2rem',
+                                    borderBottom: '1px solid rgba(255,255,255,0.02)',
                                     cursor: 'pointer',
-                                    background: selectedRequest?.id === req.id ? 'rgba(52, 152, 219, 0.1)' : 'transparent',
-                                    transition: 'background 0.2s',
-                                    borderLeft: selectedRequest?.id === req.id ? '4px solid var(--medical-blue)' : '4px solid transparent'
+                                    background: selectedRequest?.id === req.id ? 'rgba(96, 165, 250, 0.05)' : 'transparent',
+                                    transition: 'all 0.2s',
+                                    borderLeft: selectedRequest?.id === req.id ? '4px solid var(--accent-blue)' : '4px solid transparent'
                                 }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                                     <span style={{
-                                        background: req.status === 'PENDING' ? 'var(--primary-red)' : 'var(--positive-green)',
-                                        padding: '2px 8px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 'bold'
+                                        background: req.status === 'PENDING' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)',
+                                        color: req.status === 'PENDING' ? 'var(--primary-red)' : 'var(--success-green)',
+                                        padding: '4px 10px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800, border: '1px solid currentColor'
                                     }}>
                                         {req.status}
                                     </span>
@@ -294,11 +295,12 @@ const AmbulanceDashboard = ({ user }) => {
 
                 {/* Overlay Info Panel */}
                 {selectedRequest && (
-                    <div style={{
-                        position: 'absolute', top: '20px', right: '20px', width: '300px',
-                        background: 'rgba(30, 41, 59, 0.95)', padding: '1.5rem', borderRadius: '12px',
-                        zIndex: 1000, backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)',
-                        boxShadow: '0 4px 20px rgba(0,0,0,0.3)'
+                    <div className="glass-panel" style={{
+                        position: 'absolute', top: '24px', right: '24px', width: '340px',
+                        padding: '2rem',
+                        zIndex: 1000,
+                        border: '1px solid rgba(255,255,255,0.05)',
+                        boxShadow: '0 25px 50px -12px rgba(0,0,0,0.8)'
                     }}>
                         <h3 style={{ fontSize: '1.2rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem' }}>
                             Request Details

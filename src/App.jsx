@@ -98,11 +98,11 @@ function App() {
             marginBottom: '4rem'
           }}>
             <div style={{ minWidth: 0 }}> {/* Prevent grid overflow */}
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>Live Map Tracking</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1.5rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-secondary)' }}>Live Network Tracking</h3>
               <MapOverlay onLocationFound={setUserLocation} activeRequest={activeRequest} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>Key Contacts</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1.5rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-secondary)' }}>Emergency Infrastructure</h3>
               <ContactList />
             </div>
           </div>
@@ -118,11 +118,13 @@ function App() {
 
       <footer style={{
         textAlign: 'center',
-        padding: '2rem',
+        padding: '4rem 2rem',
         color: 'var(--text-secondary)',
-        borderTop: '1px solid rgba(255,255,255,0.05)'
+        borderTop: '1px solid rgba(255,255,255,0.02)',
+        fontSize: '0.85rem',
+        letterSpacing: '0.02em'
       }}>
-        <p>© 2026 ResQNow Medical Response System. Critical infrastructure.</p>
+        <p>© 2026 ResQNow Medical Grid. All systems operational. Professional infrastructure layer.</p>
       </footer>
     </div>
   );
