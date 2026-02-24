@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import API_BASE_URL from './config';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import Dashboard from './components/Dashboard';
@@ -25,7 +26,7 @@ function App() {
 
     const fetchStatus = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/emergencies');
+        const response = await fetch(`${API_BASE_URL}/api/emergencies`);
         if (response.ok) {
           const data = await response.json();
           const myRequests = data.filter(req => req.userId === user.username);
